@@ -1,0 +1,88 @@
+/* styleNotas.css */
+
+/* Fondo general */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Contenedor del formulario */
+form {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    width: 350px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Etiquetas */
+label {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #444;
+    font-weight: 500;
+}
+
+/* Inputs */
+input[type="number"] {
+    width: 100%;
+    padding: 0.7rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+/* Efecto al enfocar */
+input:focus {
+    border-color: #fcb69f;
+    box-shadow: 0 0 8px rgba(252, 182, 159, 0.5);
+    outline: none;
+}
+
+/* Botón */
+button {
+    width: 100%;
+    padding: 0.8rem;
+    background: linear-gradient(135deg, #fcb69f, #ffecd2);
+    border: none;
+    border-radius: 8px;
+    color: #333;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+
+/* Hover del botón */
+button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+}
+
+/* Resultado de la media */
+div {
+    margin-top: 1.5rem;
+    background: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+/* Animación */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

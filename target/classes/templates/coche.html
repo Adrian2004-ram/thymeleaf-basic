@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet"  th:href="@{/styleNotas.css}">
+</head>
+<body>
+
+<form method="POST" th:object="${configCarDTO}" th:action="@{/coche}">
+
+    <label for="tapizaria">De que material quieres que sea la tapizería: </label>
+    <select id="tapizaria" th:field="*{meterial}">
+        <option value="madera">madera</option>
+        <option value="carbono">carbono</option>
+    </select>
+
+    <br/>
+
+    <label for="color">De que color quieres que sean los módulos: </label>
+    <select id="color" th:field="*{colorTapiceria}">
+        <option value="blanco">blanco</option>
+        <option value="negro">negro</option>
+        <option value="berenjena">berenjena</option>
+    </select>
+
+    <button type="submit">CARGAR</button>
+
+</form>
+
+<div>
+    <img  th:src="@{/${rutaImg}}">
+</div>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cuadratica</title>
+    <link rel="stylesheet" href="/styleEcuacion.css">
+</head>
+<body>
+
+    <form method="post" th:object="${cuadraticaDTO}" th:action="@{/cuadratica/formulario/enviar}">
+
+        <h2>ax² + bx + c = 0</h2>
+
+        <label for="a">A:</label>
+        <input type="text" step="any" id="a" th:field="*{a}">
+        <br/>
+        <label for="b">B:</label>
+        <input type="text" step="any" id="b" th:field="*{b}">
+        <br/>
+        <label for="c">C:</label>
+        <input type="text" step="any" id="c" th:field="*{c}">
+        <br/>
+
+        <button type="submit">Enviar</button>
+
+    </form>
+
+    <div th:if="${msg}" class="mensaje">
+        <span th:text="${msg}"></span>
+        <br/>        <br/>
+        <th:block th:if="${raiz1 != null and raiz2 != null}">
+            <span>Raíz 1: </span><input th:value="${raiz1}" readonly>
+            <br/>
+            <span>Raíz 2: </span><input th:value="${raiz2}" readonly>
+        </th:block>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Calendario</title>
+</head>
+<body>
+
+    <form method="post" th:object="${calenderRequesDTO}" action="@{/calendar}">
+
+        <label for="mes">Mes: </label>
+
+        <select id="mes" th:field="*{mes}">
+            <option th:each="mes, state: ${meses}" th:value="${state.index}" th:text="${mes}"></option>
+        </select>
+
+        <br/>
+        <label for="anio">Año: </label>
+        <input id="anio" type="number" th:field="*{anio}"/>
+
+        <br/>
+        <button type="submit">Enviar</button>
+
+    </form>
+
+    <div>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Lun</th>
+                    <th>Mar</th>
+                    <th>Mié</th>
+                    <th>Jue</th>
+                    <th>Vie</th>
+                    <th>Sáb</th>
+                    <th>Dom</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${#lists.isEmpty(calenderRequesDTO)}">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
+</html>

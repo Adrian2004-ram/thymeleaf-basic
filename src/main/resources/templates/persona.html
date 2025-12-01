@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Persona</title>
+    <link rel="stylesheet" th:href="@{/stylePersona.css}">
+</head>
+<body>
+
+    <div th:fragment="persona" class="card">
+        <h2 class="card-title">Datos de la Persona</h2>
+        <div class="card-content">
+            <p><strong>Nombre:</strong> <span th:text="*{personaDTO.nombre}"></span></p>
+            <p><strong>Primer Apellido:</strong> <span th:text="*{personaDTO.apellido1}"></span></p>
+            <p><strong>Segundo Apellido:</strong> <span th:text="*{personaDTO.apellido2}"></span></p>
+            <p><strong>Fecha de Nacimiento:</strong> <span th:text="*{personaDTO.fechaNacimiento}"></span></p>
+        </div>
+    </div>
+
+</body>
+</html>

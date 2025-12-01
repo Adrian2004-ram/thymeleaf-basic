@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Notas</title>
+    <link rel="stylesheet"  th:href="@{/styleNotas.css}">
+</head>
+<body>
+
+
+
+    <form method="post" th:object="${calculadoraDTO}" th:action="@{/notas}">
+
+        <label for="nota1">Dime la nota 1</label>
+        <input type="number" id="nota1" th:field="*{nota1}">
+        <br/>
+        <label for="nota2">Dime la nota 1</label>
+        <input type="number" id="nota2" th:field="*{nota2}">
+        <br/>
+        <label for="nota3">Dime la nota 1</label>
+        <input type="number" id="nota3" th:field="*{nota3}">
+        <br/>
+        <button type="submit">Hacer Media</button>
+
+    </form>
+
+    <div th:if="calculadoraDTO">
+        <p >Media: </p>
+        <span th:text="${media}"></span>
+    </div>
+
+</body>
+</html>

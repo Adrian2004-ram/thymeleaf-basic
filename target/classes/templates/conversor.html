@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversor</title>
+    <link rel="stylesheet" th:href="@{/styleConversor.css}">
+</head>
+<body>
+
+<form  method="POST" th:object="${conversorDTO}" th:action="@{/conversor}">
+
+    <h1>Conversor de Dollar a Euros</h1>
+
+    <label for="dollar">Ingresa los Dollar $ y los pasare a Euro €:</label>
+    <input id="dollar" type="number" th:field="*{dolar}" step="any"/>
+
+    <button type="submit">Convertir</button>
+
+</form>
+
+<div th:if="${conversorDTO.euro != null}">
+    <p>El resultado es <span th:text="*{convesion}"></span> €</p>
+</div>
+
+</body>
+</html>

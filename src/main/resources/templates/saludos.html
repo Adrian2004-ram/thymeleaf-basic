@@ -1,0 +1,42 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formulario de Saludos</title>
+    <link rel="stylesheet" th:href="@{/stayleSaludos.css}">
+</head>
+<body>
+
+<h2>Formulario de selección</h2>
+
+<form method="post" th:object="${saludoDTO}" th:action="@{/saludos}">
+
+    <!-- Campo de selección de nombre -->
+    <label for="nombre">Selecciona tu nombre:</label>
+    <input type="text" id="nombre" th:field="*{nombre}" required>
+    <br><br>
+
+    <!-- Campo de selección de idioma -->
+    <label for="idioma">Selecciona tu idioma:</label>
+    <select id="idioma" th:field="*{idioma}" required>
+        <option value="">-- Elige una opción --</option>
+        <option value="es">Español</option>
+        <option value="en">Inglés</option>
+        <option value="fr">Francés</option>
+        <option value="de">Alemán</option>
+    </select>
+    <br><br>
+
+    <!-- Botón de envío -->
+    <button type="submit">Enviar</button>
+
+</form>
+
+<div th:if="${saludos}" class="saludo-container">
+    <span class="saludo-texto" th:text="${saludos}"></span>
+</div>
+
+</body>
+</html>
